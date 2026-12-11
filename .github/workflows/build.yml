@@ -1,0 +1,54 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle 8.10.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Run JVM and Android unit tests
+        run: gradle :core-docx:test :app:testDebugUnitTest --stacktrace
+
+      - name: Build Debug and Release APKs
+        run: gradle :app:assembleDebug :app:assembleRelease --stacktrace
+
+      - name: Report APK sizes
+        run: ls -lh app/build/outputs/apk/debug/*.apk app/build/outputs/apk/release/*.apk
+
+      - name: Upload Release APK (R8 shrunk, ready to install)
+        uses: actions/upload-artifact@v4
+        with:
+          name: xml-to-word-release-apk
+          path: app/build/outputs/apk/release/*.apk
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: xml-to-word-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Upload sample generated DOCX (for desktop Word/WPS verification)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample-multi-xml-docx
+          path: core-docx/build/sample-output/sample-multi-xml.docx

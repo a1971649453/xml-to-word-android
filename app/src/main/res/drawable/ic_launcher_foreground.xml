@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- White document page with folded corner -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,24 L62,24 L74,36 L74,84 C74,86.2 72.2,88 70,88 L34,88 C31.8,88 30,86.2 30,84 L30,28 C30,25.8 31.8,24 34,24 Z" />
+    <path
+        android:fillColor="#D6E4FF"
+        android:pathData="M62,24 L74,36 L64,36 C62.9,36 62,35.1 62,34 Z" />
+    <!-- Code brackets < / > representing XML -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M45,52 L39,58 L45,64"
+        android:strokeWidth="3.5"
+        android:strokeColor="#1B5EBF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M63,52 L69,58 L63,64"
+        android:strokeWidth="3.5"
+        android:strokeColor="#1B5EBF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M56.5,49 L51.5,67"
+        android:strokeWidth="3.2"
+        android:strokeColor="#2E7D32"
+        android:strokeLineCap="round" />
+</vector>
