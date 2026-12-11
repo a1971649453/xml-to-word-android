@@ -55,12 +55,14 @@ class DocxAttachmentPackerTest {
         POIFSFileSystem(ByteArrayInputStream(entries.getValue("word/embeddings/oleObject1.bin"))).use { poifs ->
             val ole1 = Ole10Native.createFromEmbeddedOleObject(poifs)
             assertEquals("invoice.xml", ole1.fileName)
+            assertEquals("invoice.xml", ole1.fileName2)
             assertArrayEquals(xml1, ole1.dataBuffer)
         }
 
         POIFSFileSystem(ByteArrayInputStream(entries.getValue("word/embeddings/oleObject2.bin"))).use { poifs ->
             val ole2 = Ole10Native.createFromEmbeddedOleObject(poifs)
-            assertEquals("电子发票_配置.xml", ole2.fileName)
+            assertEquals("电子发票_配置.xml", ole2.fileName2)
+            assertEquals("电子发票_配置.xml", ole2.label2)
             assertArrayEquals(xml2, ole2.dataBuffer)
         }
     }
