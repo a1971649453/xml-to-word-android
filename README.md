@@ -27,13 +27,11 @@
 └── .github/workflows/build.yml # GitHub Actions 自动测试并构建 APK
 ```
 
-## 获取 APK（GitHub Actions）
+## 下载安装
 
-每次推送到 `main` 分支或手动在仓库 **Actions → Build Android APK** 点击 **Run workflow** 后，可在构建产物的 **Artifacts** 中直接下载：
-
-- `xml-to-word-release-apk`：经 R8 压缩裁剪后的轻量安装包（可直接安装测试）
-- `xml-to-word-debug-apk`：调试安装包
-- `sample-multi-xml-docx`：单元测试生成的双 XML 附件示例文档（可在电脑端直接双击测试提取）
+- **正式安装包（推荐）**：直接前往 [GitHub Releases](https://github.com/a1971649453/xml-to-word-android/releases) 下载 `XmlToWord-v*.apk` 安装（Android 8.0+，仅约 1.9 MB），页面同时附带 `sample-multi-xml.docx` 供电脑端双击测试。
+- **开发构建产物**：每次推送到 `main` 分支后，可在 **Actions → Build Android APK** 的 Artifacts 中下载最新构建包。
+- **自动发版**：推送 `v*` 标签（例如 `git tag v1.0.1 && git push origin v1.0.1`）会自动触发 `Release Android APK` 工作流，完成单测、构建并自动发布 GitHub Release。
 
 ## 本地开发要求
 
