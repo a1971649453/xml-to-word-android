@@ -1,10 +1,10 @@
-# XML 转 Word（XmlToWord Android）
+# <img src="assets/icon-source.png" width="32" align="absmiddle" /> XML 转 Word（XmlToWord Android）
 
 轻量级 Android 应用，将**一个或多个本地 XML 文件 / 公开 XML 直链**合并打包进同一个 Word（`.docx`）文件，以标准 Windows OLE 附件对象（`ProgID="Package"` / `Ole10Native`）嵌入。电脑端使用 Microsoft Word 或 WPS 双击文档中的图标，即可字节级无损提取原始 `.xml` 文件。
 
 ## 核心特性
 
-- **多来源混加**：支持多选本地 XML 文件、粘贴单条/多行公开直链（自动提取文本中的 URL）、从微信/QQ/文件管理器直接「分享」或「用此应用打开」追加。
+- **多来源混加**：支持多选本地 XML 文件、粘贴单条/多行公开直链（自动提取文本中的 URL）、从 **QQ / 微信 / 钉钉 / 文件管理器**点击 XML 后选择「用其他应用打开」直接导入（兼容 QQ 将 `.xml` 识别为 `text/plain` 或 `application/octet-stream` 的场景）。
 - **多 XML 合并入单 Word**：同一份 `.docx` 内可嵌入任意多个 XML 附件，自动去重重名文件并动态绘制带文件名标签的高清图标。
 - **零重依赖轻量架构**：采用原生 `ZipOutputStream` 拼装标准 OOXML 外壳，仅引入 `org.apache.poi:poi` 核心包（`POIFSFileSystem` + `Ole10Native`），彻底避开庞大的 `poi-ooxml` 与 `xmlbeans`。
 - **开箱即用分享与保存**：自动保存副本至系统 `Download/XmlToWord/`，并提供一键分享（微信/钉钉/QQ/邮件）、打开及「另存为」，无需申请危险存储权限。

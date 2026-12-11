@@ -82,9 +82,15 @@ class MainActivity : ComponentActivity() {
         if (intent == null) return
         when (intent.action) {
             Intent.ACTION_VIEW -> {
-                val uri = intent.data
-                if (uri != null) {
-                    viewModel.addLocalFiles(listOf(uri))
+                val uris = linkedSetOf<Uri>()
+                intent.data?.let { uris.add(it) }
+                intent.clipData?.let { clip ->
+                    for (i in 0 until clip.itemCount) {
+                        clip.getItemAt(i).uri?.let { uris.add(it) }
+                    }
+                }
+                if (uris.isNotEmpty()) {
+                    viewModel.addLocalFiles(uris.toList())
                 }
             }
 

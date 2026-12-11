@@ -10,6 +10,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.IOException
+import java.net.URLDecoder
+import java.nio.charset.StandardCharsets
 
 class LocalFileReader(
     private val context: Context
@@ -17,7 +19,7 @@ class LocalFileReader(
 
     suspend fun read(uri: Uri): PendingAttachment = withContext(Dispatchers.IO) {
         val rawName = queryDisplayName(uri)
-            ?: uri.lastPathSegment?.substringAfterLast('/')
+            ?: decodeFallbackSegment(uri.lastPathSegment)
             ?: "local.xml"
         val safeName = AttachmentFileNames.sanitize(rawName, ".xml")
 
@@ -47,6 +49,15 @@ class LocalFileReader(
             sourceType = AttachmentSourceType.LOCAL_FILE,
             sourceSummary = "本地文件"
         )
+    }
+
+    private fun decodeFallbackSegment(segment: String?): String? {
+        if (segment.isNullOrBlank()) return null
+        val tail = segment.substringAfterLast('/').substringAfterLast(':')
+        if (tail.isBlank()) return null
+        return runCatching {
+            URLDecoder.decode(tail, StandardCharsets.UTF_8.name())
+        }.getOrDefault(tail)
     }
 
     private fun queryDisplayName(uri: Uri): String? {
